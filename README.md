@@ -1,5 +1,7 @@
 # AI Approval Workflow (human in the loop)
 
+**Live demo (sample data, no AI calls):** https://shieldnovastudios-labs.github.io/ai-approval-workflow/
+
 **AI suggests, a person approves, only then it happens.**
 
 Staff paste in an incoming item (a tenant email, a maintenance request, a vendor quote, a note). The Claude API reads it together with the company's own rules and suggests what to do: how urgent it is and why, a draft reply, and the next action. A person reviews the suggestion in a simple dashboard and approves it, edits it, or rejects it. Only an approved suggestion is acted on, and every step is written to an audit log.
