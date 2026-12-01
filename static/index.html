@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Queue</title>
+<meta name="description" content="Human-in-the-loop AI workflow: AI suggests, a person approves, only then it happens.">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Crestline Property Management</div>
+      <div class="brand-sub">Review queue &middot; AI suggests, a person approves</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <label class="who">
+      <span>Reviewing as</span>
+      <input id="reviewer" type="text" value="Jordan Kim" autocomplete="off" aria-label="Reviewer name">
+    </label>
+    <select id="role" aria-label="Role">
+      <option value="staff">Staff</option>
+      <option value="manager">Manager</option>
+    </select>
+    <button id="export" class="btn ghost" type="button">Export audit CSV</button>
+    <button id="new-item" class="btn dark" type="button">+ New item</button>
+  </div>
+</header>
+
+<div id="demo-banner" class="demo-banner" hidden>
+  <strong>Sample data.</strong> Fictional company, hand-written example suggestions in the real format. No AI calls are made, and approving or rejecting here only changes this page.
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Filter items"></nav>
+
+<main class="layout">
+  <section class="queue" aria-label="Items">
+    <ul id="list" class="list"></ul>
+  </section>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+
+<dialog id="new-dialog">
+  <form id="new-form" method="dialog">
+    <h2>New item</h2>
+    <p class="muted small">Paste a tenant email, maintenance request, vendor quote or note. Claude suggests what to do; nothing is sent until someone approves it.</p>
+    <div class="grid2">
+      <label>Type
+        <select name="source">
+          <option value="tenant_email">Tenant email</option>
+          <option value="maintenance_request">Maintenance request</option>
+          <option value="vendor_quote">Vendor quote / invoice</option>
+          <option value="internal_note">Internal note</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Subject <input name="subject" type="text"></label>
+      <label>Sender name <input name="sender_name" type="text"></label>
+      <label>Sender email (replies go here) <input name="sender_email" type="email"></label>
+    </div>
+    <label>Text <textarea name="body" rows="8" required></textarea></label>
+    <p id="new-error" class="error" hidden></p>
+    <div class="actions">
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" id="new-submit" value="submit">Get AI suggestion</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="static/app.js"></script>
+</body>
+</html>
